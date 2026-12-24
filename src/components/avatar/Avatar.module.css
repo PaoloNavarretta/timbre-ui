@@ -1,0 +1,40 @@
+@layer timbre.components {
+  .root {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 32px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--timbre-color-primary-soft);
+    color: var(--timbre-color-primary);
+    font-size: var(--timbre-text-label-size);
+    font-weight: var(--timbre-text-label-weight);
+    line-height: 1;
+  }
+
+  .root[data-size="sm"] {
+    width: 24px;
+    font-size: var(--timbre-text-caption-size);
+  }
+
+  .root[data-size="lg"] {
+    width: 40px;
+    font-size: var(--timbre-text-body-size);
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* A11Y: in forced colours mode the background disappears; a border keeps the circle. */
+  @media (forced-colors: active) {
+    .root {
+      border: 1px solid CanvasText;
+    }
+  }
+}
