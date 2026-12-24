@@ -1,5 +1,11 @@
 # timbre-ui
 
+## 0.1.2
+
+### Patch Changes
+
+- Button and TextField keep the `aria-disabled` and `aria-invalid` your app passes, unless `loading` or `error` set them. Icons named with `aria-labelledby` are announced instead of hidden. The package declares CSS as its only side effect, so bundlers can drop unused components.
+
 ## 0.1.1
 
 ### Patch Changes
