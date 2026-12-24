@@ -1,0 +1,48 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as SkeletonStories from "./Skeleton.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Skeleton. */}
+
+<Meta of={SkeletonStories} />
+
+# Skeleton
+
+A grey placeholder in the shape of the content that is loading: lines of text, an image, an avatar. The page keeps its layout, so nothing jumps when the content arrives.
+
+<Canvas of={SkeletonStories.Overview} />
+
+```tsx
+import { Skeleton } from "timbre-ui";
+
+<div aria-busy="true" aria-label="Loading recording" role="group">
+  <Skeleton shape="circle" />
+  <Skeleton width="60%" />
+  <Skeleton shape="rect" height={120} />
+</div>;
+```
+
+| `shape`  | Default size                      |
+| -------- | --------------------------------- |
+| `text`   | Full width, one line of text high |
+| `rect`   | Full width, 80px high             |
+| `circle` | 40px, always round                |
+
+`width` and `height` take any CSS length; a number means pixels.
+
+## Accessibility
+
+- **Hidden:** a skeleton has `aria-hidden="true"`, because grey shapes mean nothing to a screen reader.
+- **Say it on the region:** put `aria-busy="true"` and a name on the area that is loading, and remove `aria-busy` when the content arrives.
+- **Reduced motion:** the pulse stops when the user asks for less motion.
+
+## Styling hooks
+
+| Attribute    | Values                   |
+| ------------ | ------------------------ |
+| `data-shape` | `text`, `rect`, `circle` |
+
+`className` is merged with Timbre's own class, and every native `<span>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={SkeletonStories} />
