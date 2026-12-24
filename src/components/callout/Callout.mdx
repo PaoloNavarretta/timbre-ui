@@ -1,0 +1,49 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as CalloutStories from "./Callout.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Callout. */}
+
+<Meta of={CalloutStories} />
+
+# Callout
+
+A short message in the flow of the page: a hint, a confirmation, a warning, an error. It shows an icon that matches its tone, and the message next to it.
+
+<Canvas of={CalloutStories.Info} />
+
+```tsx
+import { Callout } from "timbre-ui";
+
+<Callout tone="success">Recording saved to your library.</Callout>;
+```
+
+## Tones
+
+| Tone      | Use it for                                     | Example                                      |
+| --------- | ---------------------------------------------- | -------------------------------------------- |
+| `info`    | Neutral information. The default.              | Your microphone is muted.                    |
+| `success` | An action that worked.                         | Recording saved to your library.             |
+| `warning` | Something that may go wrong, or needs care.    | Your connection is unstable.                 |
+| `danger`  | Something that went wrong, and what to do now. | The recording could not be saved. Try again. |
+
+<Canvas of={CalloutStories.Overview} />
+
+Write the message so it works without the colour and the icon: say what happened, then what to do.
+
+## Accessibility
+
+- **The icon is decorative:** it is hidden from screen readers, because the message already says it all.
+- **Messages that appear after an action:** a callout on the page from the start is read with the rest of the page. One that appears later, such as "Recording saved", is not announced on its own: pass `role="status"`, or `role="alert"` for an urgent error.
+- **Contrast:** each tone pairs a soft background with its ink at 4.5:1 or more, in both themes.
+
+## Styling hooks
+
+| Attribute   | Values                                 |
+| ----------- | -------------------------------------- |
+| `data-tone` | `info`, `success`, `warning`, `danger` |
+
+`className` is merged with Timbre's own class, and every native `<div>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={CalloutStories} />

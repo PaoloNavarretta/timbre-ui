@@ -1,0 +1,37 @@
+@layer timbre.components {
+  .root {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--timbre-space-2);
+    box-sizing: border-box;
+    padding: var(--timbre-space-2) var(--timbre-space-3);
+    border-radius: var(--timbre-radius-control);
+    background: var(--timbre-color-sky-soft);
+    color: var(--timbre-color-sky-ink);
+    font-size: var(--timbre-text-body-sm-size);
+    line-height: var(--timbre-text-body-sm-line-height);
+  }
+
+  /* Each tone pairs a soft background with its ink, chosen for 4.5:1 in both themes. */
+  .root[data-tone="success"] {
+    background: var(--timbre-color-sage-soft);
+    color: var(--timbre-color-sage-ink);
+  }
+  .root[data-tone="warning"] {
+    background: var(--timbre-color-butter-soft);
+    color: var(--timbre-color-butter-ink);
+  }
+  .root[data-tone="danger"] {
+    background: var(--timbre-color-danger-soft);
+    color: var(--timbre-color-danger);
+  }
+
+  .icon {
+    flex: none;
+  }
+
+  /* The text stays on the line of the icon, and long messages wrap. */
+  .content {
+    min-width: 0;
+  }
+}
