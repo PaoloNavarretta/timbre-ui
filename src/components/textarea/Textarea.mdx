@@ -1,0 +1,49 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as TextareaStories from "./Textarea.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Textarea. */}
+
+<Meta of={TextareaStories} />
+
+# Textarea
+
+A text field for more than one line: notes, comments, a description. It works like [TextField](?path=/docs/components-textfield--docs), with the same label, description and error, and renders a native `<textarea>`.
+
+<Canvas of={TextareaStories.Default} />
+
+```tsx
+import { Textarea } from "timbre-ui";
+
+<Textarea label="Notes" description="Only you can see your notes." name="notes" />;
+```
+
+It shows three lines by default; pass `rows` for more. People can make it taller by dragging the corner. Use it controlled (`value` and `onChange`) or uncontrolled (`defaultValue`).
+
+## Description and error
+
+<Canvas of={TextareaStories.WithError} />
+
+Write the error as the fix: "Keep notes under 500 characters.", not "Too long".
+
+## States
+
+<Canvas of={TextareaStories.Overview} />
+
+## Accessibility
+
+- **Label:** `label` is required and linked to the textarea, so it becomes the accessible name.
+- **Description and error:** linked with `aria-describedby`, read after the name, description first. An `aria-describedby` you pass yourself is kept and read before them. With an `error`, the textarea gets `aria-invalid="true"`.
+- **Enter adds a line:** inside a textarea, Enter never submits the form.
+
+## Styling hooks
+
+| Attribute or prop | Where                                      | Use it for                                 |
+| ----------------- | ------------------------------------------ | ------------------------------------------ |
+| `data-invalid`    | The wrapper, while `error` is set          | Styling the whole field in its error state |
+| `className`       | The wrapper (label, textarea and messages) | Layout: width, grid placement, spacing     |
+
+Every other prop, `ref` included, goes to the native `<textarea>`.
+
+## Props
+
+<ArgTypes of={TextareaStories} />
