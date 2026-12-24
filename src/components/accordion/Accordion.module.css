@@ -1,0 +1,54 @@
+@layer timbre.components {
+  .root {
+    border-block: 1px solid var(--timbre-color-line);
+  }
+
+  /* A line between sections, none above the first one. */
+  .item + .item {
+    border-top: 1px solid var(--timbre-color-line);
+  }
+
+  /* The summary is the button: a row with the title and the chevron. */
+  .summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--timbre-space-3);
+    padding: var(--timbre-space-3) var(--timbre-space-1);
+    border-radius: var(--timbre-radius-sm);
+    color: var(--timbre-color-ink);
+    font-size: var(--timbre-text-body-size);
+    font-weight: var(--timbre-text-label-weight);
+    line-height: var(--timbre-text-body-line-height);
+    list-style: none; /* hides the browser's triangle */
+    cursor: pointer;
+  }
+
+  /* Safari still draws its triangle with this pseudo-element. */
+  .summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A11Y: keyboard focus. The transparent outline stays visible in forced colours mode. */
+  .summary:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--timbre-focus-ring);
+  }
+
+  .chevron {
+    flex: none;
+    color: var(--timbre-color-ink-muted);
+    transition: rotate var(--timbre-duration-fast) var(--timbre-ease-out);
+  }
+
+  .item[open] .chevron {
+    rotate: 180deg;
+  }
+
+  .content {
+    padding: 0 var(--timbre-space-1) var(--timbre-space-4);
+    color: var(--timbre-color-ink);
+    font-size: var(--timbre-text-body-size);
+    line-height: var(--timbre-text-body-line-height);
+  }
+}

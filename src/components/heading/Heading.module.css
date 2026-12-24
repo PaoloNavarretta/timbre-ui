@@ -1,0 +1,26 @@
+@layer timbre.components {
+  .root {
+    margin: 0;
+    color: var(--timbre-color-ink);
+  }
+
+  .root[data-size="display"] {
+    font-size: var(--timbre-text-display-size);
+    font-weight: var(--timbre-text-display-weight);
+    line-height: var(--timbre-text-display-line-height);
+    letter-spacing: var(--timbre-text-display-tracking);
+  }
+
+  .root[data-size="title"] {
+    font-size: var(--timbre-text-title-size);
+    font-weight: var(--timbre-text-title-weight);
+    line-height: var(--timbre-text-title-line-height);
+    letter-spacing: var(--timbre-text-title-tracking);
+  }
+
+  .root[data-size="heading"] {
+    font-size: var(--timbre-text-heading-size);
+    font-weight: var(--timbre-text-heading-weight);
+    line-height: var(--timbre-text-heading-line-height);
+  }
+}

@@ -4,7 +4,7 @@ import { IconButton } from "./IconButton";
 import { SearchIcon, CloseIcon, TrashIcon } from "../../icons";
 
 const meta = {
-  title: "Components/IconButton",
+  title: "Components/Actions/IconButton",
   component: IconButton,
   args: { "aria-label": "Search", onClick: fn(), children: <SearchIcon /> },
 } satisfies Meta<typeof IconButton>;

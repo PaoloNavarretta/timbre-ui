@@ -1,0 +1,35 @@
+@layer timbre.components {
+  .root {
+    margin: 0;
+    color: var(--timbre-color-ink);
+  }
+
+  .root[data-tone="muted"] {
+    color: var(--timbre-color-ink-muted);
+  }
+
+  .root[data-size="body-lg"] {
+    font-size: var(--timbre-text-body-lg-size);
+    font-weight: var(--timbre-text-body-lg-weight);
+    line-height: var(--timbre-text-body-lg-line-height);
+  }
+
+  .root[data-size="body"] {
+    font-size: var(--timbre-text-body-size);
+    font-weight: var(--timbre-text-body-weight);
+    line-height: var(--timbre-text-body-line-height);
+  }
+
+  .root[data-size="body-sm"] {
+    font-size: var(--timbre-text-body-sm-size);
+    font-weight: var(--timbre-text-body-sm-weight);
+    line-height: var(--timbre-text-body-sm-line-height);
+  }
+
+  .root[data-size="caption"] {
+    font-size: var(--timbre-text-caption-size);
+    font-weight: var(--timbre-text-caption-weight);
+    line-height: var(--timbre-text-caption-line-height);
+    letter-spacing: var(--timbre-text-caption-tracking);
+  }
+}

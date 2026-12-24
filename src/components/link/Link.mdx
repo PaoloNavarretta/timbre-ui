@@ -1,0 +1,44 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as LinkStories from "./Link.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Actions → Link. */}
+
+<Meta of={LinkStories} />
+
+# Link
+
+Goes to another page or place. It renders a native `<a>`, underlined so it is recognisable without relying on colour, and takes the size of the text around it.
+
+<Canvas of={LinkStories.Overview} />
+
+```tsx
+import { Link } from "timbre-ui";
+
+<Link href="/settings">Recording settings</Link>
+<Link href="https://www.w3.org/WAI/" external>Web accessibility</Link>
+```
+
+## Link or Button?
+
+A link goes somewhere: it has an `href`. A button does something: saving, opening a dialog. Use `Button` for actions, even when they look like a link.
+
+## External links
+
+`external` opens the page in a new tab and adds an icon, plus a hidden "(opens in a new tab)" for screen readers. It also sets `rel="noopener noreferrer"`. A `target` or `rel` you pass yourself wins.
+
+<Canvas of={LinkStories.External} />
+
+## Accessibility
+
+- **Name:** the text of the link. Write where it goes ("Recording settings"), never "click here".
+- **Not only colour:** links are underlined, so people who do not see the colour still find them.
+- **New tabs:** announced through the hidden text, because opening a tab changes the context.
+- **Focus:** a visible focus ring, also in Windows high contrast.
+
+## Styling hooks
+
+`className` is merged with Timbre's own class, and every native `<a>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={LinkStories} />

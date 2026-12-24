@@ -1,0 +1,41 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as BreadcrumbsStories from "./Breadcrumbs.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Navigation → Breadcrumbs. */}
+
+<Meta of={BreadcrumbsStories} />
+
+# Breadcrumbs
+
+Shows where the current page sits in the site, with a link to each level above it. It follows the [breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) of the ARIA Authoring Practices.
+
+<Canvas of={BreadcrumbsStories.Default} />
+
+```tsx
+import { Breadcrumbs } from "timbre-ui";
+
+<Breadcrumbs
+  items={[
+    { label: "Library", href: "/library" },
+    { label: "Weekly reviews", href: "/library/weekly" },
+    { label: "Friday, 24 May" },
+  ]}
+/>;
+```
+
+The last item is the current page: it is not a link. The links are Timbre `Link`s.
+
+## Accessibility
+
+- **Landmark:** a `<nav>` named "Breadcrumb", so screen reader users can jump to it. Pass `aria-label` to change the name.
+- **List:** an ordered list, announced with the number of levels.
+- **Current page:** the last item has `aria-current="page"`, announced as "current page".
+- **Separators:** the chevrons are decorative and hidden from screen readers.
+
+## Styling hooks
+
+`className` is merged with Timbre's own class, and every native `<nav>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={BreadcrumbsStories} />

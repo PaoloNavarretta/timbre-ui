@@ -1,0 +1,41 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as TextStories from "./Text.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Content → Text. */}
+
+<Meta of={TextStories} />
+
+# Text
+
+A paragraph in one of the body styles of the type scale. It renders a `<p>` without margins, so spacing comes from the layout around it.
+
+<Canvas of={TextStories.Overview} />
+
+```tsx
+import { Text } from "timbre-ui";
+
+<Text>Recordings are kept for 90 days.</Text>
+<Text size="body-sm" tone="muted">Last edited two hours ago.</Text>
+```
+
+| `size`    | Type style                      |
+| --------- | ------------------------------- |
+| `body-lg` | 16/24, weight 400               |
+| `body`    | 15/24, weight 400 (the default) |
+| `body-sm` | 13/20, weight 400               |
+| `caption` | 12/16, weight 600               |
+
+`tone="muted"` uses the muted ink, for hints and metadata. Both tones meet 4.5:1 on canvas and surface, in both themes.
+
+## Styling hooks
+
+| Attribute   | Values                                  |
+| ----------- | --------------------------------------- |
+| `data-size` | `body-lg`, `body`, `body-sm`, `caption` |
+| `data-tone` | `default`, `muted`                      |
+
+`className` is merged with Timbre's own class, and every native `<p>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={TextStories} />

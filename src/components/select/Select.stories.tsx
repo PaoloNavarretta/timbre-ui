@@ -12,7 +12,7 @@ const options = (
 );
 
 const meta = {
-  title: "Components/Select",
+  title: "Components/Forms/Select",
   component: Select,
   args: { label: "Transcript language", children: options },
 } satisfies Meta<typeof Select>;

@@ -1,0 +1,31 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as SeparatorStories from "./Separator.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Content → Separator. */}
+
+<Meta of={SeparatorStories} />
+
+# Separator
+
+A thin line between two sections that belong to different topics. It renders a native `<hr>` in the line colour, without margins.
+
+<Canvas of={SeparatorStories.Overview} />
+
+```tsx
+import { Separator } from "timbre-ui";
+
+<Separator />;
+```
+
+## Accessibility
+
+- **A real break:** an `<hr>` is announced as a separator. Use it between sections, not as decoration: for a purely visual line, use a border in CSS.
+- **Decorative colour:** the line uses the `line` token, meant for dividers. It is not the only thing that separates the sections: headings and spacing do that too.
+
+## Styling hooks
+
+`className` is merged with Timbre's own class, and every native `<hr>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={SeparatorStories} />

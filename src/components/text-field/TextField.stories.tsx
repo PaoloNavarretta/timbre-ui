@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { TextField } from "./TextField";
 
 const meta = {
-  title: "Components/TextField",
+  title: "Components/Forms/TextField",
   component: TextField,
   args: { label: "Project name" },
 } satisfies Meta<typeof TextField>;

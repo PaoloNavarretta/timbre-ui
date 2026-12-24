@@ -1,0 +1,38 @@
+@layer timbre.components {
+  .root {
+    display: block;
+    width: 100%;
+    background: var(--timbre-color-surface-muted);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  /* One line of body text: its height, with rounded ends. */
+  .root[data-shape="text"] {
+    height: 1em;
+    border-radius: var(--timbre-radius-sm);
+  }
+
+  .root[data-shape="rect"] {
+    height: 80px;
+    border-radius: var(--timbre-radius-control);
+  }
+
+  .root[data-shape="circle"] {
+    width: 40px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+
+  /* Still for users who asked for less motion: the grey shape alone says "loading". */
+  @media (prefers-reduced-motion: reduce) {
+    .root {
+      animation: none;
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}

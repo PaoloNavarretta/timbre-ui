@@ -1,0 +1,18 @@
+@layer timbre.components {
+  .root {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 1.6em;
+    padding: 0 0.4em;
+    border: 1px solid var(--timbre-color-line-strong);
+    border-bottom-width: 2px; /* a key has a little depth */
+    border-radius: var(--timbre-radius-sm);
+    background: var(--timbre-color-surface);
+    color: var(--timbre-color-ink);
+    font-family: var(--timbre-font-mono);
+    font-size: 0.85em; /* follows the text around it */
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+  }
+}

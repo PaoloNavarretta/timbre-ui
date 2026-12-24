@@ -1,0 +1,40 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as SearchFieldStories from "./SearchField.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Forms → SearchField. */}
+
+<Meta of={SearchFieldStories} />
+
+# SearchField
+
+A field for search terms, with a magnifying glass inside. It renders a native `<input type="search">`, so it is announced as a search box, and in many browsers Escape clears it.
+
+<Canvas of={SearchFieldStories.Overview} />
+
+```tsx
+import { SearchField } from "timbre-ui";
+
+<form role="search" onSubmit={search}>
+  <SearchField label="Search recordings" name="q" hideLabel />
+</form>;
+```
+
+`hideLabel` hides the label from the eye when the icon and the page make the purpose clear, such as in a toolbar. The label is still the accessible name.
+
+## Accessibility
+
+- **Label:** `label` is always required, visible or not. A placeholder is not a label: it disappears as soon as people type.
+- **Landmark:** wrap the field and its button in `<form role="search">`, so screen reader users can jump to the search.
+- **The icon is decorative:** hidden from screen readers.
+
+## Styling hooks
+
+| Prop        | Where                         | Use it for                    |
+| ----------- | ----------------------------- | ----------------------------- |
+| `className` | The wrapper (label and field) | Layout: width, grid placement |
+
+Every other prop, `ref` included, goes to the native `<input>`. `type` is always `search`.
+
+## Props
+
+<ArgTypes of={SearchFieldStories} />

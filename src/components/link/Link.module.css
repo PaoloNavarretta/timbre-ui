@@ -1,0 +1,37 @@
+@layer timbre.components {
+  /* Inline by default: it sits in a sentence and takes the size of the text around it. */
+  .root {
+    color: var(--timbre-color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    border-radius: 2px; /* rounds the focus ring */
+  }
+
+  .root:hover {
+    color: var(--timbre-color-primary-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* A11Y: keyboard focus. The transparent outline stays visible in forced colours mode. */
+  .root:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--timbre-focus-ring);
+  }
+
+  .icon {
+    display: inline-block;
+    margin-inline-start: 0.2em;
+    vertical-align: -0.15em;
+  }
+
+  /* Visually hidden, still read by screen readers. */
+  .hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

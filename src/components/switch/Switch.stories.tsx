@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Switch } from "./Switch";
 
 const meta = {
-  title: "Components/Switch",
+  title: "Components/Forms/Switch",
   component: Switch,
   args: { label: "Noise reduction" },
 } satisfies Meta<typeof Switch>;

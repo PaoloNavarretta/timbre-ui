@@ -1,0 +1,43 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as SliderStories from "./Slider.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Forms → Slider. */}
+
+<Meta of={SliderStories} />
+
+# Slider
+
+Picks a value in a range by dragging: volume, playback speed, zoom. It renders a native `<input type="range">` painted in the primary colour, with a label and, optionally, the current value.
+
+<Canvas of={SliderStories.Overview} />
+
+```tsx
+import { Slider } from "timbre-ui";
+
+<Slider label="Volume" min={0} max={100} defaultValue={60} showValue />;
+```
+
+`min` is 0 and `max` is 100 by default; `step` sets the increment. Use it uncontrolled (`defaultValue`) or controlled (`value` and `onChange`).
+
+## When to use something else
+
+When the exact number matters, such as a quantity or a price, use a `TextField` with `type="number"`: a slider is for values people judge by feel.
+
+## Accessibility
+
+- **Label:** `label` is required and linked to the slider, so screen readers announce "Volume, 60, slider".
+- **Keyboard:** the arrow keys move by one step, Page Up and Page Down by larger jumps, Home and End to the ends. All of it is native, and checked by hand: the test tool cannot press keys on a range input.
+- **The number on screen** is hidden from screen readers, which already read the value from the slider.
+- **Native look:** the track and the thumb are the browser's own, coloured with `accent-color`, so they keep their behaviour in Windows high contrast.
+
+## Styling hooks
+
+| Prop        | Where                                 | Use it for                    |
+| ----------- | ------------------------------------- | ----------------------------- |
+| `className` | The wrapper (label, value and slider) | Layout: width, grid placement |
+
+Every other prop, `ref` included, goes to the native `<input>`. `type` is always `range`.
+
+## Props
+
+<ArgTypes of={SliderStories} />

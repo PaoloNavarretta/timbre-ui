@@ -1,0 +1,34 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as KbdStories from "./Kbd.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Content → Kbd. */}
+
+<Meta of={KbdStories} />
+
+# Kbd
+
+A key on the keyboard, inside a sentence. It renders a native `<kbd>` that takes the size of the text around it.
+
+<Canvas of={KbdStories.Overview} />
+
+```tsx
+import { Kbd } from "timbre-ui";
+
+<p>
+  Press <Kbd>M</Kbd> to unmute.
+</p>;
+```
+
+For a shortcut with several keys, use one `Kbd` per key: <code>&lt;Kbd&gt;⌘&lt;/Kbd&gt; &lt;Kbd&gt;K&lt;/Kbd&gt;</code>.
+
+## Accessibility
+
+- **Symbols:** screen readers may not read "⌘" or "⌥" well. Next to a symbol, say the key in words somewhere on the page, for example in the menu where the shortcut is listed.
+
+## Styling hooks
+
+`className` is merged with Timbre's own class, and every native `<kbd>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={KbdStories} />

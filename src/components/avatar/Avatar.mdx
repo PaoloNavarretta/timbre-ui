@@ -1,0 +1,38 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as AvatarStories from "./Avatar.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Content → Avatar. */}
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+A round picture of a person, or their initials when there is no picture. If the image fails to load, the initials take its place.
+
+<Canvas of={AvatarStories.Overview} />
+
+```tsx
+import { Avatar } from "timbre-ui";
+
+<Avatar name="Ada Lovelace" src={user.photoUrl} />;
+```
+
+The initials are the first letters of the first two words of `name`: "Ada Lovelace" becomes "AL". Sizes: `sm` (24px), `md` (32px, the default), `lg` (40px).
+
+## Accessibility
+
+- **Name:** `name` is required. The avatar is announced once, as an image with that name, whether it shows the picture or the initials.
+- **Next to the visible name:** when the name is already written beside the avatar, pass `aria-hidden="true"` so it is not read twice.
+- **High contrast:** in Windows forced colours, a border keeps the circle visible.
+
+## Styling hooks
+
+| Attribute   | Values           |
+| ----------- | ---------------- |
+| `data-size` | `sm`, `md`, `lg` |
+
+`className` is merged with Timbre's own class, and every native `<span>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={AvatarStories} />

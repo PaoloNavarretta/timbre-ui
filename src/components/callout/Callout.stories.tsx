@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Callout } from "./Callout";
 
 const meta = {
-  title: "Components/Callout",
+  title: "Components/Feedback/Callout",
   component: Callout,
   args: { children: "Your microphone is muted. Press M to unmute." },
 } satisfies Meta<typeof Callout>;

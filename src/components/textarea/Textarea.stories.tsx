@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Textarea } from "./Textarea";
 
 const meta = {
-  title: "Components/Textarea",
+  title: "Components/Forms/Textarea",
   component: Textarea,
   args: { label: "Notes" },
 } satisfies Meta<typeof Textarea>;

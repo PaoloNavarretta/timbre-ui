@@ -1,0 +1,41 @@
+@layer timbre.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--timbre-space-2);
+    min-width: 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--timbre-space-3);
+  }
+
+  .label {
+    color: var(--timbre-color-ink);
+    font-size: var(--timbre-text-label-size);
+    font-weight: var(--timbre-text-label-weight);
+    line-height: var(--timbre-text-label-line-height);
+  }
+
+  .value {
+    color: var(--timbre-color-ink-muted);
+    font-size: var(--timbre-text-body-sm-size);
+    line-height: var(--timbre-text-label-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* accent-color paints the browser's own slider in the primary colour: the
+     native control keeps its keyboard, touch and high-contrast behaviour. */
+  .input {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--timbre-color-primary);
+    cursor: pointer;
+  }
+
+  .input:disabled {
+    cursor: not-allowed;
+  }
+}
