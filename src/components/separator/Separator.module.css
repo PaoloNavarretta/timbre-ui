@@ -1,0 +1,11 @@
+@layer timbre.components {
+  /* The browser draws an <hr> with borders; one line of the "line" colour instead. */
+  .root {
+    box-sizing: border-box;
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: var(--timbre-color-line);
+  }
+}
