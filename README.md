@@ -8,7 +8,7 @@ In sound, timbre is what makes the same note sound different on a piano and on a
 
 ![Timbre components in the light and dark themes: buttons in four variants with disabled and loading states, icon buttons, text fields and checkboxes with a description and an error, and an indeterminate checkbox.](https://raw.githubusercontent.com/PaoloNavarretta/timbre-ui/main/docs/assets/timbre-components.png)
 
-> **Status:** Button, TextField, icons, IconButton and Checkbox are ready. Browse every component, with live examples and docs, in [Storybook](https://paolonavarretta.github.io/timbre-ui/).
+> **Status:** 25 components and 61 icons are ready: form controls, content, feedback and navigation. Browse every component, with live examples and docs, in [Storybook](https://paolonavarretta.github.io/timbre-ui/).
 
 ## Highlights
 
@@ -81,34 +81,34 @@ Tokens prefixed with `--_timbre-` are private and can change in any release.
 
 ## Components
 
-| Component                | Status       |
-| ------------------------ | ------------ |
-| `Button`                 | Ready        |
-| `TextField`              | Ready        |
-| Icons                    | Ready        |
-| `IconButton`             | Ready        |
-| `Checkbox`               | Ready        |
-| `Switch`                 | Next release |
-| `Radio` and `RadioGroup` | Next release |
-| `Select`                 | Next release |
-| `Textarea`               | Next release |
-| `Badge`                  | Next release |
-| `Callout`                | Next release |
-| `Card`                   | Next release |
-| `Spinner`                | Next release |
-| `Link`                   | Next release |
-| `Heading` and `Text`     | Next release |
-| `Kbd`                    | Next release |
-| `Separator`              | Next release |
-| `Progress`               | Next release |
-| `Skeleton`               | Next release |
-| `Avatar`                 | Next release |
-| `Accordion`              | Next release |
-| `Breadcrumbs`            | Next release |
-| `Table`                  | Next release |
-| `Slider`                 | Next release |
-| `SearchField`            | Next release |
-| `Dialog`                 | Planned      |
+| Component                | Status  |
+| ------------------------ | ------- |
+| `Button`                 | Ready   |
+| `TextField`              | Ready   |
+| Icons                    | Ready   |
+| `IconButton`             | Ready   |
+| `Checkbox`               | Ready   |
+| `Switch`                 | Ready   |
+| `Radio` and `RadioGroup` | Ready   |
+| `Select`                 | Ready   |
+| `Textarea`               | Ready   |
+| `Badge`                  | Ready   |
+| `Callout`                | Ready   |
+| `Card`                   | Ready   |
+| `Spinner`                | Ready   |
+| `Link`                   | Ready   |
+| `Heading` and `Text`     | Ready   |
+| `Kbd`                    | Ready   |
+| `Separator`              | Ready   |
+| `Progress`               | Ready   |
+| `Skeleton`               | Ready   |
+| `Avatar`                 | Ready   |
+| `Accordion`              | Ready   |
+| `Breadcrumbs`            | Ready   |
+| `Table`                  | Ready   |
+| `Slider`                 | Ready   |
+| `SearchField`            | Ready   |
+| `Dialog`                 | Planned |
 
 ## How it is built
 
@@ -138,7 +138,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for the workflow and the definition of 
 
 ## Roadmap
 
-1. **v0.1:** Button, TextField, icons, IconButton and Checkbox, light and dark themes, Storybook online, npm package.
+1. **Done:** 25 components and 61 icons built on native HTML elements, light and dark themes, Storybook online, npm package.
 2. **Next:** Dialog, built on a headless library chosen with a prototype; then Popover, Tooltip, Menu, Tabs and Combobox.
 3. **Later:** a separate package of web components built on native elements.
 

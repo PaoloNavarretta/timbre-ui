@@ -1,5 +1,44 @@
 # timbre-ui
 
+## 0.3.0
+
+### Minor Changes
+
+Twenty-one new components, all built on native HTML elements.
+
+**Form controls**
+
+- `Switch`: an on/off setting that takes effect immediately, built on a native checkbox with `role="switch"`.
+- `Radio` and `RadioGroup`: one choice from a few options, on a native fieldset and radio inputs.
+- `Select`: a native select with label, description and error, in the Timbre field style.
+- `Textarea`: a multi-line text field with label, description and error, like `TextField`.
+- `Slider`: a native range input in the primary colour, with a label and an optional value.
+- `SearchField`: a search input with an icon and a label that can be hidden.
+
+**Content**
+
+- `Heading`: h1 to h6 with the display, title and heading styles, level and look chosen apart.
+- `Text`: a paragraph in the body styles of the type scale, with a muted tone.
+- `Link`: an underlined link, with an `external` option that opens a new tab and says so to screen readers.
+- `Kbd`: a keyboard key inside a sentence.
+- `Separator`: a native `<hr>` in the line colour.
+- `Card`: a surface that groups related content.
+- `Table`: Timbre styles for a native table.
+- `Accordion` and `AccordionItem`: collapsible sections on native `<details>` and `<summary>`.
+
+**Feedback and status**
+
+- `Callout`: an inline message in four tones (info, success, warning, danger), with a matching icon.
+- `Badge`: a short status label in seven tones, with an optional dot.
+- `Progress`: a native progress bar with a label, an optional percentage and an indeterminate state.
+- `Spinner`: a loading indicator in three sizes, announced to screen readers with a hidden label.
+- `Skeleton`: loading placeholders for text, rectangles and circles.
+- `Avatar`: a round picture, with initials when the image is missing or fails.
+
+**Navigation**
+
+- `Breadcrumbs`: the path to the current page, as a named navigation landmark.
+
 ## 0.2.0
 
 ### Minor Changes
