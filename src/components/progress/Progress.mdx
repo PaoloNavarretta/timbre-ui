@@ -1,0 +1,44 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as ProgressStories from "./Progress.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Progress. */}
+
+<Meta of={ProgressStories} />
+
+# Progress
+
+Shows how far a task has gone: an upload, an export, the storage used. It renders a native `<progress>` with a visible label, and optionally the percentage.
+
+<Canvas of={ProgressStories.Overview} />
+
+```tsx
+import { Progress } from "timbre-ui";
+
+<Progress label="Uploading recording" value={uploaded} max={total} showValue />
+<Progress label="Preparing transcript" />
+```
+
+`max` is 100 by default. Without a `value`, the bar is **indeterminate**: a segment slides across it, to say that something is happening without knowing how much is left.
+
+## Progress or Spinner?
+
+Use `Progress` when you know how much is done, or when the task takes long enough to deserve a labelled bar. Use `Spinner` for a short wait without a label of its own.
+
+## Accessibility
+
+- **Label:** `label` is required and linked to the bar, so screen readers announce "Uploading recording, 40%".
+- **The percentage on screen** is hidden from screen readers, which already read the value from the bar.
+- **Reduced motion:** the indeterminate segment slides more slowly, instead of stopping.
+- **High contrast:** in Windows forced colours, the track gets a border and the fill a system colour.
+
+## Styling hooks
+
+| Prop        | Where                              | Use it for                    |
+| ----------- | ---------------------------------- | ----------------------------- |
+| `className` | The wrapper (label, value and bar) | Layout: width, grid placement |
+
+Every other prop, `ref` included, goes to the native `<progress>`.
+
+## Props
+
+<ArgTypes of={ProgressStories} />
