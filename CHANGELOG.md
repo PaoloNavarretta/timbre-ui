@@ -1,5 +1,11 @@
 # timbre-ui
 
+## 0.2.0
+
+### Minor Changes
+
+- Checkbox: new `description`, `error` and `indeterminate` props, a little more space between the box and its label. Breaking: `className` now goes on an outer wrapper that holds the label and the messages, no longer on the `<label>` itself.
+
 ## 0.1.2
 
 ### Patch Changes

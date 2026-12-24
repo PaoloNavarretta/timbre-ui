@@ -52,6 +52,35 @@ export const Disabled: Story = {
   },
 };
 
+export const WithDescription: Story = {
+  args: { description: "One email a month, no more." },
+  play: async ({ canvas }) => {
+    const checkbox = canvas.getByRole("checkbox", { name: "Email me updates" });
+
+    await expect(checkbox).toHaveAccessibleDescription("One email a month, no more.");
+  },
+};
+
+export const WithError: Story = {
+  args: { label: "I accept the terms", error: "Accept the terms to continue." },
+  play: async ({ canvas }) => {
+    const checkbox = canvas.getByRole("checkbox", { name: "I accept the terms" });
+
+    await expect(checkbox).toHaveAttribute("aria-invalid", "true");
+    await expect(checkbox).toHaveAccessibleDescription("Accept the terms to continue.");
+  },
+};
+
+export const Indeterminate: Story = {
+  args: { label: "Select all", indeterminate: true },
+  play: async ({ canvas }) => {
+    const checkbox = canvas.getByRole("checkbox", { name: "Select all" });
+
+    // Partially checked: the input's indeterminate property, announced as "mixed".
+    await expect(checkbox).toBePartiallyChecked();
+  },
+};
+
 // Overview
 
 function CheckboxGallery() {
@@ -61,6 +90,10 @@ function CheckboxGallery() {
       <Checkbox label="Email me updates" defaultChecked />
       <Checkbox label="Email me updates" disabled />
       <Checkbox label="Email me updates" disabled defaultChecked />
+      <Checkbox label="Select all" indeterminate />
+      <Checkbox label="Select all" indeterminate disabled />
+      <Checkbox label="Email me updates" description="One email a month, no more." />
+      <Checkbox label="I accept the terms" error="Accept the terms to continue." />
     </div>
   );
 }
@@ -104,15 +137,33 @@ export const Controlled: Story = {
   },
 };
 
+export const KeepsAppDescription: Story = {
+  tags: testOnly,
+  args: { "aria-describedby": "app-hint", description: "One email a month, no more." },
+  render: (args) => (
+    <>
+      <Checkbox {...args} />
+      <p id="app-hint">You can stop at any time.</p>
+    </>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("checkbox")).toHaveAccessibleDescription(
+      "You can stop at any time. One email a month, no more.",
+    );
+  },
+};
+
+// The class goes on the outer wrapper, which holds the label and the messages.
 export const ClassNameOnWrapper: Story = {
   tags: testOnly,
-  args: { className: "custom" },
+  args: { className: "custom", description: "One email a month, no more." },
   play: async ({ canvas }) => {
-    const label = canvas.getByText("Email me updates");
     const checkbox = canvas.getByRole("checkbox", { name: "Email me updates" });
+    const wrapper = checkbox.closest(".custom");
 
-    await expect(label).toHaveClass("custom");
     await expect(checkbox).not.toHaveClass("custom");
+    await expect(wrapper).toContainElement(canvas.getByText("Email me updates"));
+    await expect(wrapper).toContainElement(canvas.getByText("One email a month, no more."));
   },
 };
 

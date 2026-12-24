@@ -1,10 +1,18 @@
 @layer timbre.components {
+  /* The wrapper: the label row, then the messages under it. */
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--timbre-space-1);
+    min-width: 0;
+  }
+
   /* The label: box and text in a row. Colour and type come from tokens,
      because the library does not style body. */
-  .root {
+  .label {
     display: inline-flex;
     align-items: center;
-    gap: var(--timbre-space-2);
+    gap: var(--timbre-space-3);
     cursor: pointer;
     color: var(--timbre-color-ink);
     font-size: var(--timbre-text-body-size);
@@ -39,14 +47,26 @@
     transform: scale(0);
   }
 
-  /* Checked: the box fills with the primary colour and the tick appears. */
-  .input:checked {
+  /* Checked and indeterminate: the box fills with the primary colour. */
+  .input:is(:checked, :indeterminate) {
     border-color: var(--timbre-color-primary);
     background: var(--timbre-color-primary);
   }
 
   .input:checked::before {
     transform: scale(1);
+  }
+
+  /* Indeterminate: the same square cut into a dash instead of a tick.
+     After the checked rule, so the dash wins when both apply. */
+  .input:indeterminate::before {
+    clip-path: inset(40% 8%);
+    transform: scale(1);
+  }
+
+  /* Invalid: a red border, also on a checked box. */
+  .input[aria-invalid="true"] {
+    border-color: var(--timbre-color-danger);
   }
 
   /* A11Y: keyboard focus. The transparent outline stays visible in forced
@@ -64,7 +84,7 @@
     cursor: not-allowed;
   }
 
-  .root:has(.input:disabled) {
+  .label:has(.input:disabled) {
     color: var(--timbre-color-ink-muted);
     cursor: not-allowed;
   }
@@ -72,8 +92,34 @@
   /* A11Y: a disabled box still tells whether it is checked. on-primary is
      made for the primary fill and almost disappears on surface-muted
      (about 1.2:1), so the tick takes the muted text colour instead. */
-  .input:checked:disabled::before {
+  .input:is(:checked, :indeterminate):disabled::before {
     background: var(--timbre-color-ink-muted);
+  }
+
+  /* The messages line up with the label text: box width plus the gap. */
+  .description,
+  .error {
+    margin: 0;
+    padding-inline-start: calc(20px + var(--timbre-space-3));
+    font-size: var(--timbre-text-body-sm-size);
+    line-height: var(--timbre-text-body-sm-line-height);
+  }
+
+  .description {
+    color: var(--timbre-color-ink-muted);
+  }
+
+  .error {
+    display: flex;
+    align-items: center;
+    gap: var(--timbre-space-1);
+    color: var(--timbre-color-danger);
+  }
+
+  .icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
   }
 
   /* A11Y: in forced colours mode (Windows high contrast) the browser replaces
@@ -87,7 +133,7 @@
     }
 
     /* Same selector as the disabled tick above, so this one wins. */
-    .input:checked:disabled::before {
+    .input:is(:checked, :indeterminate):disabled::before {
       background: GrayText;
     }
   }
