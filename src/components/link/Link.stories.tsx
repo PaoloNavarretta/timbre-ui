@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Link } from "./Link";
 
 const meta = {
-  title: "Components/Link",
+  title: "Components/Actions/Link",
   component: Link,
   args: { href: "#settings", children: "Recording settings" },
 } satisfies Meta<typeof Link>;

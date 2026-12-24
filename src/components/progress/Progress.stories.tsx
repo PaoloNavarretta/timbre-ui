@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Progress } from "./Progress";
 
 const meta = {
-  title: "Components/Progress",
+  title: "Components/Feedback/Progress",
   component: Progress,
   args: { label: "Uploading recording", value: 40 },
 } satisfies Meta<typeof Progress>;

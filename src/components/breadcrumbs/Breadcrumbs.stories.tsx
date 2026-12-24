@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Breadcrumbs } from "./Breadcrumbs";
 
 const meta = {
-  title: "Components/Breadcrumbs",
+  title: "Components/Navigation/Breadcrumbs",
   component: Breadcrumbs,
   args: {
     items: [

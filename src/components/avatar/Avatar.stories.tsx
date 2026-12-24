@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Avatar } from "./Avatar";
 
 const meta = {
-  title: "Components/Avatar",
+  title: "Components/Content/Avatar",
   component: Avatar,
   args: { name: "Ada Lovelace" },
 } satisfies Meta<typeof Avatar>;

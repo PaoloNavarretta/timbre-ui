@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Table } from "./Table";
 
 const meta = {
-  title: "Components/Table",
+  title: "Components/Content/Table",
   component: Table,
   args: {
     children: (

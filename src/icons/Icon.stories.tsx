@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 import { SearchIcon } from "./SearchIcon";
 
 const meta = {
-  title: "Components/Icon",
+  title: "Components/Content/Icon",
   component: SearchIcon,
 } satisfies Meta<typeof SearchIcon>;
 

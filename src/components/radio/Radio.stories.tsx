@@ -12,7 +12,7 @@ const options = (
 );
 
 const meta = {
-  title: "Components/Radio",
+  title: "Components/Forms/Radio",
   component: RadioGroup,
   args: { legend: "Recording quality", children: options },
 } satisfies Meta<typeof RadioGroup>;

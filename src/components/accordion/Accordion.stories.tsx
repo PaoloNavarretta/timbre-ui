@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Accordion, AccordionItem } from "./Accordion";
 
 const meta = {
-  title: "Components/Accordion",
+  title: "Components/Content/Accordion",
   component: Accordion,
   args: {
     children: (

@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Checkbox } from "./Checkbox";
 
 const meta = {
-  title: "Components/Checkbox",
+  title: "Components/Forms/Checkbox",
   component: Checkbox,
   args: { label: "Email me updates" },
 } satisfies Meta<typeof Checkbox>;

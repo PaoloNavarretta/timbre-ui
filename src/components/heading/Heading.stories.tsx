@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Heading } from "./Heading";
 
 const meta = {
-  title: "Components/Heading",
+  title: "Components/Content/Heading",
   component: Heading,
   args: { level: 2, children: "Recordings" },
 } satisfies Meta<typeof Heading>;

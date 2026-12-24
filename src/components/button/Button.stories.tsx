@@ -15,7 +15,7 @@ import { Button } from "./Button";
 // shows, and the args every story starts from.
 const meta = {
   // "Components/Button": the folder "Components", the page "Button".
-  title: "Components/Button",
+  title: "Components/Actions/Button",
   component: Button,
   // Default props for every story. A story's own `args` replace only the keys it lists.
   args: {

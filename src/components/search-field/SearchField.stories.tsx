@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { SearchField } from "./SearchField";
 
 const meta = {
-  title: "Components/SearchField",
+  title: "Components/Forms/SearchField",
   component: SearchField,
   args: { label: "Search recordings", placeholder: "Name or date" },
 } satisfies Meta<typeof SearchField>;

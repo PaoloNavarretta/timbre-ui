@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Text } from "./Text";
 
 const meta = {
-  title: "Components/Text",
+  title: "Components/Content/Text",
   component: Text,
   args: { children: "Recordings are kept for 90 days." },
 } satisfies Meta<typeof Text>;

@@ -4,7 +4,7 @@ import { Card } from "./Card";
 import { Button } from "../button";
 
 const meta = {
-  title: "Components/Card",
+  title: "Components/Content/Card",
   component: Card,
   args: {
     children: (

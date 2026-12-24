@@ -3,7 +3,7 @@ import { expect, fireEvent, fn } from "storybook/test";
 import { Slider } from "./Slider";
 
 const meta = {
-  title: "Components/Slider",
+  title: "Components/Forms/Slider",
   component: Slider,
   args: { label: "Volume", defaultValue: 60, showValue: true },
 } satisfies Meta<typeof Slider>;

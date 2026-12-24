@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 import { Skeleton } from "./Skeleton";
 
 const meta = {
-  title: "Components/Skeleton",
+  title: "Components/Feedback/Skeleton",
   component: Skeleton,
 } satisfies Meta<typeof Skeleton>;
 

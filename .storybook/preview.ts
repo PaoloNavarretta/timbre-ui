@@ -26,6 +26,7 @@ const preview: Preview = {
           "Guides",
           ["Accessibility", "Component guidelines"],
           "Components",
+          ["Actions", "Forms", "Feedback", "Content", "Navigation"],
         ],
       },
     },

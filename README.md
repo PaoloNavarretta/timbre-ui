@@ -81,34 +81,14 @@ Tokens prefixed with `--_timbre-` are private and can change in any release.
 
 ## Components
 
-| Component                | Status  |
-| ------------------------ | ------- |
-| `Button`                 | Ready   |
-| `TextField`              | Ready   |
-| Icons                    | Ready   |
-| `IconButton`             | Ready   |
-| `Checkbox`               | Ready   |
-| `Switch`                 | Ready   |
-| `Radio` and `RadioGroup` | Ready   |
-| `Select`                 | Ready   |
-| `Textarea`               | Ready   |
-| `Badge`                  | Ready   |
-| `Callout`                | Ready   |
-| `Card`                   | Ready   |
-| `Spinner`                | Ready   |
-| `Link`                   | Ready   |
-| `Heading` and `Text`     | Ready   |
-| `Kbd`                    | Ready   |
-| `Separator`              | Ready   |
-| `Progress`               | Ready   |
-| `Skeleton`               | Ready   |
-| `Avatar`                 | Ready   |
-| `Accordion`              | Ready   |
-| `Breadcrumbs`            | Ready   |
-| `Table`                  | Ready   |
-| `Slider`                 | Ready   |
-| `SearchField`            | Ready   |
-| `Dialog`                 | Planned |
+| Group      | Components                                                                                | Status  |
+| ---------- | ----------------------------------------------------------------------------------------- | ------- |
+| Actions    | `Button`, `IconButton`, `Link`                                                            | Ready   |
+| Forms      | `TextField`, `Textarea`, `SearchField`, `Select`, `Checkbox`, `Radio`, `Switch`, `Slider` | Ready   |
+| Feedback   | `Callout`, `Badge`, `Progress`, `Spinner`, `Skeleton`                                     | Ready   |
+| Content    | `Heading`, `Text`, `Kbd`, `Separator`, `Card`, `Table`, `Avatar`, `Accordion`, icons      | Ready   |
+| Navigation | `Breadcrumbs`                                                                             | Ready   |
+| Overlays   | `Dialog`, then Popover, Tooltip and Menu, on a headless library                           | Planned |
 
 ## How it is built
 
