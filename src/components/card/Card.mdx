@@ -1,0 +1,38 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as CardStories from "./Card.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Card. */}
+
+<Meta of={CardStories} />
+
+# Card
+
+A surface that groups related content: a summary, a setting, an item in a grid. It renders a plain `<div>` with a border, a soft shadow and generous padding, and lays its children out in a column.
+
+<Canvas of={CardStories.Default} />
+
+```tsx
+import { Card } from "timbre-ui";
+
+<Card>
+  <h3>Weekly review</h3>
+  <p>Every Friday at 10:00, with the whole design team.</p>
+</Card>;
+```
+
+<Canvas of={CardStories.Overview} />
+
+## Accessibility
+
+- **The content brings the meaning:** a card adds no role. Start it with a heading at the right level for the page, so screen reader users can jump from card to card.
+- **Lists of cards:** wrap them in a `<ul>` with one `<li>` per card, so screen readers announce how many there are.
+- **Landmarks:** to make an important card a region, pass `role="region"` and an `aria-label`. Use it sparingly: too many regions are as unhelpful as none.
+- **Clickable cards:** put a real link or button inside, not a click handler on the card.
+
+## Styling hooks
+
+`className` is merged with Timbre's own class, and every native `<div>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={CardStories} />
