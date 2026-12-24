@@ -1,0 +1,41 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as AccordionStories from "./Accordion.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Accordion. */}
+
+<Meta of={AccordionStories} />
+
+# Accordion
+
+A stack of sections that open and close: frequently asked questions, advanced settings, long details. Each `AccordionItem` is a native `<details>` with its `<summary>`, so opening, closing and the keyboard come from the browser, with no JavaScript of Timbre's.
+
+<Canvas of={AccordionStories.Overview} />
+
+```tsx
+import { Accordion, AccordionItem } from "timbre-ui";
+
+<Accordion>
+  <AccordionItem title="Who can see my recordings?">
+    Only you, until you share a recording.
+  </AccordionItem>
+  <AccordionItem title="How long are recordings kept?" open>
+    90 days.
+  </AccordionItem>
+</Accordion>;
+```
+
+Every prop of `<details>` reaches the item: `open` to start open, `onToggle` to know when it changes, and `name` to make items with the same name exclusive, so opening one closes the others.
+
+## Accessibility
+
+- **Native semantics:** the summary is announced as a button that is expanded or collapsed. It is focusable, and Enter or Space toggles it.
+- **Find in page:** the browser can search the text of closed sections, and opens them when it finds a match (in browsers that support it).
+- **`name` is progressive:** in browsers that do not support exclusive details yet, the items simply open independently.
+
+## Styling hooks
+
+The open state is the native `open` attribute on the item: `[open]` in CSS. `className` is merged on both `Accordion` and `AccordionItem`, and every native attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={AccordionStories} />
