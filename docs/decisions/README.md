@@ -16,3 +16,4 @@ Short notes on the choices that shape Timbre: the context, the decision, and wha
 | 0010 | [Button loading state](./0010-button-loading-state.md)                                              | Accepted |
 | 0011 | [Icons as generated React components](./0011-icons-as-components.md)                                | Accepted |
 | 0012 | [IconButton](./0012-icon-button.md)                                                                 | Accepted |
+| 0013 | [Switch on a checkbox](./0013-switch-on-a-checkbox.md)                                              | Accepted |
