@@ -1,0 +1,47 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as TableStories from "./Table.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Table. */}
+
+<Meta of={TableStories} />
+
+# Table
+
+Timbre's styles for a native `<table>`: a light header, a line under each row, numbers that line up. You write the table as in HTML, so screen readers can move through it by rows and columns.
+
+<Canvas of={TableStories.Overview} />
+
+```tsx
+import { Table } from "timbre-ui";
+
+<Table>
+  <caption>Recent recordings</caption>
+  <thead>
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Length</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Weekly review</td>
+      <td>42:10</td>
+    </tr>
+  </tbody>
+</Table>;
+```
+
+## Accessibility
+
+- **Caption:** a `<caption>` names the table. Without one, pass `aria-label`.
+- **Headers:** use `<th scope="col">` for column headers, and `<th scope="row">` when the first cell names the row. Screen readers read the header with each cell.
+- **Only for data:** use a table for data in rows and columns, never for page layout.
+- **Wide tables:** on small screens, wrap the table in a container with `overflow-x: auto`, `tabIndex={0}`, a `role="region"` and a name, so keyboard users can scroll it.
+
+## Styling hooks
+
+`className` is merged with Timbre's own class, and every native `<table>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={TableStories} />
