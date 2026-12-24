@@ -1,0 +1,32 @@
+@layer timbre.components {
+  .root {
+    font-size: var(--timbre-text-body-sm-size);
+    line-height: var(--timbre-text-body-sm-line-height);
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--timbre-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--timbre-space-1);
+  }
+
+  .separator {
+    flex: none;
+    color: var(--timbre-color-ink-muted);
+  }
+
+  .current {
+    color: var(--timbre-color-ink);
+    font-weight: var(--timbre-text-label-weight);
+  }
+}
