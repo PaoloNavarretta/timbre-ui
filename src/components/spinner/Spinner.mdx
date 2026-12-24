@@ -1,0 +1,46 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as SpinnerStories from "./Spinner.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Spinner. */}
+
+<Meta of={SpinnerStories} />
+
+# Spinner
+
+Shows that something is loading when there is no better place to say it: a panel waiting for data, a list loading more items. For a button that starts an action, use `Button` with `loading` instead.
+
+<Canvas of={SpinnerStories.Default} />
+
+```tsx
+import { Spinner } from "timbre-ui";
+
+{
+  isLoading && <Spinner label="Loading recordings" />;
+}
+```
+
+## Sizes
+
+`sm` (16px), `md` (20px, the default) and `lg` (24px).
+
+<Canvas of={SpinnerStories.Overview} />
+
+The ring takes the text colour of its parent. It is primary by default; set `color` on the spinner or on a parent to change it.
+
+## Accessibility
+
+- **Label:** `label` is read by screen readers and is not visible. Say what is loading: "Loading recordings", not just "Loading", when the page has more than one spinner.
+- **Announced, not focused:** the spinner has `role="status"`, so screen readers announce it when it appears, without moving the focus.
+- **Reduced motion:** when the user asks for less motion, the ring turns slower instead of stopping, so it still says that something is happening.
+
+## Styling hooks
+
+| Attribute   | Values           |
+| ----------- | ---------------- |
+| `data-size` | `sm`, `md`, `lg` |
+
+`className` is merged with Timbre's own class, and every native `<span>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={SpinnerStories} />

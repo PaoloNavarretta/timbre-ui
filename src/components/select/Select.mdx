@@ -1,0 +1,56 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as SelectStories from "./Select.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Select. */}
+
+<Meta of={SelectStories} />
+
+# Select
+
+Picks one option from a list: a language, a country, a sort order. It renders a native `<select>` with Timbre's field styles, so the list of options, the keyboard and the pickers on phones come from the browser.
+
+<Canvas of={SelectStories.Default} />
+
+```tsx
+import { Select } from "timbre-ui";
+
+<Select label="Transcript language" name="language" defaultValue="en">
+  <option value="en">English</option>
+  <option value="it">Italiano</option>
+</Select>;
+```
+
+Pass the options as `<option>` children, and use it controlled (`value` and `onChange`) or uncontrolled (`defaultValue`), like a native select.
+
+## Description and error
+
+<Canvas of={SelectStories.WithError} />
+
+## States
+
+<Canvas of={SelectStories.Overview} />
+
+## When to use something else
+
+- **Two to five options, all worth seeing:** radio buttons show every choice at once.
+- **Long lists with search, or several choices at once:** a combobox, planned with the headless library.
+
+## Accessibility
+
+- **Label:** `label` is required and linked to the select, so it becomes the accessible name. Screen readers announce it as a pop-up button or combobox, depending on the browser.
+- **Description and error:** linked with `aria-describedby`, read after the name. With an `error`, the select gets `aria-invalid="true"`.
+- **The chevron is decorative:** it is drawn on top of the select, hidden from screen readers, and lets clicks through.
+- **The list is native:** its colours follow the theme through `color-scheme`, but its look comes from the operating system.
+
+## Styling hooks
+
+| Attribute or prop | Where                                    | Use it for                                 |
+| ----------------- | ---------------------------------------- | ------------------------------------------ |
+| `data-invalid`    | The wrapper, while `error` is set        | Styling the whole field in its error state |
+| `className`       | The wrapper (label, select and messages) | Layout: width, grid placement, spacing     |
+
+Every other prop, `ref` included, goes to the native `<select>`.
+
+## Props
+
+<ArgTypes of={SelectStories} />

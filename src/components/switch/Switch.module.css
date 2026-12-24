@@ -1,0 +1,107 @@
+@layer timbre.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--timbre-space-1);
+    min-width: 0;
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--timbre-space-3);
+    cursor: pointer;
+    color: var(--timbre-color-ink);
+    font-size: var(--timbre-text-body-size);
+    line-height: var(--timbre-text-body-line-height);
+  }
+
+  /* The track. appearance: none stops the browser drawing a checkbox; the input
+     keeps its behaviour. */
+  .input {
+    appearance: none;
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: 40px;
+    height: 24px;
+    margin: 0;
+    border: 1.5px solid var(--timbre-color-line-strong);
+    border-radius: var(--timbre-radius-pill);
+    background: var(--timbre-color-surface-muted);
+    cursor: pointer;
+  }
+
+  /* The thumb, centred in the 21px inside the border. */
+  .input::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--timbre-color-line-strong);
+    transition: transform var(--timbre-duration-fast) var(--timbre-ease-out);
+  }
+
+  /* On: the track fills, the thumb moves to the right. */
+  .input:checked {
+    border-color: var(--timbre-color-primary);
+    background: var(--timbre-color-primary);
+  }
+
+  .input:checked::before {
+    background: var(--timbre-color-on-primary);
+    transform: translateX(16px);
+  }
+
+  /* A11Y: keyboard focus. The transparent outline stays visible in forced
+     colours mode, where box-shadow is removed. */
+  .input:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--timbre-focus-ring);
+  }
+
+  .input:disabled {
+    border-color: var(--timbre-color-line);
+    background: var(--timbre-color-surface-muted);
+    cursor: not-allowed;
+  }
+
+  /* A11Y: like the Checkbox tick, a disabled switch that is on still shows it. */
+  .input:checked:disabled::before {
+    background: var(--timbre-color-ink-muted);
+  }
+
+  .label:has(.input:disabled) {
+    color: var(--timbre-color-ink-muted);
+    cursor: not-allowed;
+  }
+
+  /* The description lines up with the label text: track width plus the gap. */
+  .description {
+    margin: 0;
+    padding-inline-start: calc(40px + var(--timbre-space-3));
+    color: var(--timbre-color-ink-muted);
+    font-size: var(--timbre-text-body-sm-size);
+    line-height: var(--timbre-text-body-sm-line-height);
+  }
+
+  /* A11Y: in forced colours mode the track loses its fill and the thumb its
+     colour. The thumb opts out and takes the text colour, so its position
+     still says on or off. */
+  @media (forced-colors: active) {
+    /* Both selectors: the "on" rule above is more specific than .input::before alone. */
+    .input::before,
+    .input:checked::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+
+    .input:disabled::before,
+    .input:checked:disabled::before {
+      background: GrayText;
+    }
+  }
+}

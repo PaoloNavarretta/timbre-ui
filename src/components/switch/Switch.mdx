@@ -1,0 +1,59 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as SwitchStories from "./Switch.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Switch. */}
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+Turns a setting on or off, with an effect that happens right away: noise reduction, dark mode, notifications. It is a native checkbox that announces itself as a switch, so clicking, the Space key and form submission come from the browser.
+
+<Canvas of={SwitchStories.Default} />
+
+```tsx
+import { Switch } from "timbre-ui";
+
+<Switch
+  label="Noise reduction"
+  checked={enabled}
+  onChange={(event) => setEnabled(event.target.checked)}
+/>;
+```
+
+Use it uncontrolled (`defaultChecked`) or controlled (`checked` and `onChange`), like a Checkbox.
+
+## Switch or Checkbox?
+
+| Use        | When                                                                         |
+| ---------- | ---------------------------------------------------------------------------- |
+| `Switch`   | The change takes effect immediately, like a light switch.                    |
+| `Checkbox` | The choice is applied later, with a "Save" or "Submit" button, or in a list. |
+
+## States
+
+<Canvas of={SwitchStories.Overview} />
+
+A disabled switch still shows whether it is on: the thumb keeps its position and stays visible.
+
+## Accessibility
+
+- **Role:** a native `<input type="checkbox">` with `role="switch"`. Screen readers announce the name, "switch", and "on" or "off".
+- **Label:** `label` is required. The input sits inside the `<label>`, so the text becomes the accessible name and clicking it toggles the switch.
+- **Description:** linked with `aria-describedby`, read after the name. An `aria-describedby` you pass yourself is kept and read first.
+- **Keyboard:** Tab moves to the switch, Space toggles it.
+- **Focus and high contrast:** a visible focus ring; in Windows high contrast the thumb keeps a system colour, so its position still shows the state.
+
+The design system draws the switch on a `<button role="switch">`. Timbre uses a checkbox instead, so the switch needs no state of its own and works in forms: see [ADR 0013](https://github.com/PaoloNavarretta/timbre-ui/blob/main/docs/decisions/0013-switch-on-a-checkbox.md).
+
+## Styling hooks
+
+| Prop        | Where                                       | Use it for                      |
+| ----------- | ------------------------------------------- | ------------------------------- |
+| `className` | The wrapper (switch, label and description) | Layout: grid placement, spacing |
+
+Every other prop, `ref` included, goes to the native `<input>`. `type` is always `checkbox`.
+
+## Props
+
+<ArgTypes of={SwitchStories} />

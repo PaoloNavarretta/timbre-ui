@@ -81,14 +81,22 @@ Tokens prefixed with `--_timbre-` are private and can change in any release.
 
 ## Components
 
-| Component    | Status  |
-| ------------ | ------- |
-| `Button`     | Ready   |
-| `TextField`  | Ready   |
-| Icons        | Ready   |
-| `IconButton` | Ready   |
-| `Checkbox`   | Ready   |
-| `Dialog`     | Planned |
+| Component                | Status       |
+| ------------------------ | ------------ |
+| `Button`                 | Ready        |
+| `TextField`              | Ready        |
+| Icons                    | Ready        |
+| `IconButton`             | Ready        |
+| `Checkbox`               | Ready        |
+| `Switch`                 | Next release |
+| `Radio` and `RadioGroup` | Next release |
+| `Select`                 | Next release |
+| `Textarea`               | Next release |
+| `Badge`                  | Next release |
+| `Callout`                | Next release |
+| `Card`                   | Next release |
+| `Spinner`                | Next release |
+| `Dialog`                 | Planned      |
 
 ## How it is built
 

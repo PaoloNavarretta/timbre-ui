@@ -1,0 +1,60 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as RadioStories from "./Radio.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Radio. */}
+
+<Meta of={RadioStories} />
+
+# Radio
+
+One choice from a few options, all visible at once: a plan, a quality, a frequency. `RadioGroup` is a native `<fieldset>` with the question in its `<legend>`; each `Radio` is a native `<input type="radio">` inside its label. Only one can be chosen, and the arrow keys move between them, as in the browser.
+
+<Canvas of={RadioStories.Default} />
+
+```tsx
+import { Radio, RadioGroup } from "timbre-ui";
+
+<RadioGroup legend="Recording quality" name="quality">
+  <Radio label="Standard" value="standard" defaultChecked />
+  <Radio label="High" value="high" />
+  <Radio label="Lossless" value="lossless" />
+</RadioGroup>;
+```
+
+`RadioGroup` gives every radio the same `name`, generated when you do not pass one. Use the radios uncontrolled (`defaultChecked` on one of them) or controlled (`checked` and `onChange` on each).
+
+## Description and error
+
+<Canvas of={RadioStories.WithError} />
+
+## States
+
+<Canvas of={RadioStories.Overview} />
+
+`disabled` on the group disables every radio; `disabled` on one radio disables only that option.
+
+## Radio or Select?
+
+| Use          | When                                                      |
+| ------------ | --------------------------------------------------------- |
+| `RadioGroup` | Two to five options, and comparing them helps the choice. |
+| `Select`     | More options, or space is short.                          |
+
+## Accessibility
+
+- **Group:** the fieldset is announced as a group named by its legend, so screen readers read the question before the options.
+- **Keyboard:** Tab moves into the group, to the chosen radio or the first one; the arrow keys move and choose. Tab again leaves the group.
+- **Description and error:** linked to the group with `aria-describedby`. A radio cannot carry `aria-invalid`, so the error is a message on the group, and the circles turn red through `data-invalid`. Some screen readers do not read a fieldset's description: keep the legend clear on its own.
+
+## Styling hooks
+
+| Attribute or prop | Where                                          | Use it for                      |
+| ----------------- | ---------------------------------------------- | ------------------------------- |
+| `data-invalid`    | The fieldset, while `error` is set             | Styling the group's error state |
+| `className`       | `RadioGroup`: the fieldset. `Radio`: its label | Layout                          |
+
+On `Radio`, every other prop, `ref` included, goes to the native `<input>`. On `RadioGroup`, every other prop goes to the `<fieldset>`.
+
+## Props
+
+<ArgTypes of={RadioStories} />

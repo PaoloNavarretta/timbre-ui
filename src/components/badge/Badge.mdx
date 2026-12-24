@@ -1,0 +1,55 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as BadgeStories from "./Badge.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Badge. */}
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A short label that describes something next to it: a status, a count, a category. It renders a `<span>`, so it is plain text for screen readers.
+
+<Canvas of={BadgeStories.Default} />
+
+```tsx
+import { Badge } from "timbre-ui";
+
+<Badge tone="sage" dot>
+  Online
+</Badge>;
+```
+
+## Tones
+
+| Tone       | Use it for                                    | Example   |
+| ---------- | --------------------------------------------- | --------- |
+| `neutral`  | Counts and plain labels. The default.         | 3 files   |
+| `primary`  | Something new or highlighted by the product.  | New       |
+| `sage`     | Positive or live states.                      | Online    |
+| `lavender` | Early or experimental features.               | Beta      |
+| `butter`   | Waiting or needing attention soon.            | Pending   |
+| `sky`      | Neutral information.                          | Draft     |
+| `danger`   | Problems, or something that needs action now. | Recording |
+
+<Canvas of={BadgeStories.Overview} />
+
+Add `dot` for a live status. The dot takes the colour of the text.
+
+## Accessibility
+
+- **Text first:** the colour and the dot are decorative. The text must say the status on its own: "Online", not just a green dot.
+- **Contrast:** each tone pairs a soft background with its ink at 4.5:1 or more, in both themes.
+- **Not interactive:** a badge is not a button. For a removable tag or a filter, use a `Button` or an `IconButton`.
+
+## Styling hooks
+
+| Attribute   | Values                                                              |
+| ----------- | ------------------------------------------------------------------- |
+| `data-tone` | `neutral`, `primary`, `sage`, `lavender`, `butter`, `sky`, `danger` |
+| `data-dot`  | Present when `dot` is set                                           |
+
+`className` is merged with Timbre's own class, and every native `<span>` attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={BadgeStories} />

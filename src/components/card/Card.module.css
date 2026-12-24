@@ -1,0 +1,15 @@
+@layer timbre.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--timbre-space-3);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--timbre-space-6);
+    border: 1px solid var(--timbre-color-line);
+    border-radius: var(--timbre-radius-card);
+    background: var(--timbre-color-surface);
+    box-shadow: var(--timbre-shadow-sm);
+    color: var(--timbre-color-ink);
+  }
+}
