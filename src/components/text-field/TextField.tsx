@@ -48,7 +48,7 @@ export function TextField({
         className={styles.input}
         id={inputId}
         aria-describedby={describedBy}
-        aria-invalid={error ? true : undefined}
+        aria-invalid={error ? true : props["aria-invalid"]}
       />
       {description && (
         <p id={descriptionId} className={styles.description}>

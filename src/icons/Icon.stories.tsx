@@ -29,3 +29,19 @@ export const Labelled: Story = {
     await expect(svg).toHaveAttribute("width", "24");
   },
 };
+
+// The name comes from another element on the page, through its id.
+export const LabelledBy: Story = {
+  args: { "aria-labelledby": "search-title" },
+  render: (args) => (
+    <>
+      <span id="search-title">Search</span>
+      <SearchIcon {...args} />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const svg = canvas.getByRole("img", { name: "Search" });
+
+    await expect(svg).not.toHaveAttribute("aria-hidden");
+  },
+};

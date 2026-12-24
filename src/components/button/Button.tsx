@@ -39,7 +39,7 @@ export function Button({
       data-variant={variant}
       data-size={size}
       data-loading={loading ? "" : undefined}
-      aria-disabled={loading || undefined}
+      aria-disabled={loading || props["aria-disabled"]}
       onClick={handleClick}
     >
       {loading && <span className={styles.spinner} aria-hidden="true" />}

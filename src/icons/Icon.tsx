@@ -6,8 +6,9 @@ export interface IconProps extends ComponentPropsWithRef<"svg"> {
 }
 
 export function Icon({ size = 20, children, ...props }: IconProps) {
-  // Decorative unless the app names it: then screen readers announce it as an image.
-  const labelled = props["aria-label"] !== undefined;
+  // Decorative unless the app names it (aria-label or aria-labelledby):
+  // then screen readers announce it as an image.
+  const labelled = props["aria-label"] || props["aria-labelledby"];
 
   return (
     <svg

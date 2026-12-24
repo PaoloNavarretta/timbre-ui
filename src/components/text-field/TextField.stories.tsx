@@ -122,6 +122,17 @@ export const KeepsAppDescription: Story = {
   },
 };
 
+// No error, so Timbre has nothing to say: the app's own value must reach the input.
+export const KeepsAppAriaInvalid: Story = {
+  tags: testOnly,
+  args: { "aria-invalid": true },
+  play: async ({ canvas }) => {
+    const textField = canvas.getByRole("textbox", { name: "Project name" });
+
+    await expect(textField).toHaveAttribute("aria-invalid", "true");
+  },
+};
+
 export const ClassNameOnWrapper: Story = {
   tags: testOnly,
   args: { className: "custom" },

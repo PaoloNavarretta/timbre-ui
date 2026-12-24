@@ -201,6 +201,15 @@ export const KeepsGivenType: Story = {
   },
 };
 
+export const KeepsAppAriaDisabled: Story = {
+  tags: testOnly,
+  // Not loading, so Timbre has nothing to say: the app's own value must reach the <button>.
+  args: { "aria-disabled": true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("button")).toHaveAttribute("aria-disabled", "true");
+  },
+};
+
 export const MergesClassName: Story = {
   tags: testOnly,
   args: { className: "custom" },
