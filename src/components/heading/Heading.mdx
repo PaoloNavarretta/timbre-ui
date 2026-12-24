@@ -1,0 +1,42 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as HeadingStories from "./Heading.stories";
+
+{/* Attached to the stories: this page is the Docs entry under Components → Heading. */}
+
+<Meta of={HeadingStories} />
+
+# Heading
+
+A section title, in the type scale of Timbre. `level` picks the element (`h1` to `h6`), `size` picks the look, so the outline of the page and its design can differ.
+
+<Canvas of={HeadingStories.Overview} />
+
+```tsx
+import { Heading } from "timbre-ui";
+
+<Heading level={1}>Weekly review</Heading>
+<Heading level={2} size="heading">Shared with you</Heading>
+```
+
+| `size`    | Type style        | Default for                |
+| --------- | ----------------- | -------------------------- |
+| `display` | 36/44, weight 600 | `level={1}`                |
+| `title`   | 24/32, weight 600 | `level={2}`                |
+| `heading` | 18/26, weight 600 | `level={3}` to `level={6}` |
+
+## Accessibility
+
+- **The level is the outline:** screen reader users jump from heading to heading, and the levels tell them which section sits inside which. Choose `level` for the structure, never for the size: change the size with `size`.
+- **One `h1` per page,** and no skipped levels: an `h4` comes after an `h3`.
+
+## Styling hooks
+
+| Attribute   | Values                        |
+| ----------- | ----------------------------- |
+| `data-size` | `display`, `title`, `heading` |
+
+`className` is merged with Timbre's own class, and every native heading attribute is forwarded, `ref` included.
+
+## Props
+
+<ArgTypes of={HeadingStories} />
