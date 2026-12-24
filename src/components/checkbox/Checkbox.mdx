@@ -29,9 +29,37 @@ Use it uncontrolled (`defaultChecked`) or controlled (`checked` and `onChange`),
 
 <Canvas of={CheckboxStories.Disabled} />
 
-A disabled box still shows whether it is checked, so people can see a setting they cannot change. All four states together:
+A disabled box still shows whether it is checked, so people can see a setting they cannot change. Every state together:
 
 <Canvas of={CheckboxStories.Overview} />
+
+## Description and error
+
+Add a `description` when people need to know more before they choose. Set `error` when the choice is required and missing. Write the message as the fix: "Accept the terms to continue.", not "Invalid".
+
+<Canvas of={CheckboxStories.WithDescription} />
+
+<Canvas of={CheckboxStories.WithError} />
+
+## Indeterminate
+
+`indeterminate` shows a dash instead of a tick: some, but not all, of the options it controls are selected. Use it for a "Select all" box above a list.
+
+<Canvas of={CheckboxStories.Indeterminate} />
+
+The browser clears the dash on the next click. In a controlled list, compute `checked` and `indeterminate` from the items, and let the click select or clear them all:
+
+```tsx
+const allSelected = selected.length === items.length;
+const someSelected = selected.length > 0 && !allSelected;
+
+<Checkbox
+  label="Select all"
+  checked={allSelected}
+  indeterminate={someSelected}
+  onChange={() => setSelected(allSelected ? [] : items)}
+/>;
+```
 
 ## Groups
 
@@ -45,21 +73,20 @@ For several related choices ("Notify me about: comments, mentions, releases"), w
 </fieldset>
 ```
 
-## Not supported
-
-- **Indeterminate (the "some selected" dash):** not in this version.
-
 ## Accessibility
 
 - **Label:** `label` is required. The input sits inside the `<label>`, so the browser links them without an `id`: the text becomes the accessible name, and clicking it toggles the box. Screen readers announce the name, the role and whether it is checked.
+- **Description and error:** both are linked with `aria-describedby`, so screen readers read them after the name, description first. An `aria-describedby` you pass yourself is kept and read before them. With an `error`, the input gets `aria-invalid="true"`, announced as invalid; the error icon is decorative.
+- **Indeterminate:** announced as "mixed".
 - **Keyboard:** Tab moves to the box, Space toggles it.
 - **Focus:** a visible focus ring on keyboard focus, also in Windows high-contrast mode.
 
 ## Styling hooks
 
-| Prop        | Where                              | Use it for                      |
-| ----------- | ---------------------------------- | ------------------------------- |
-| `className` | The outer `<label>` (box and text) | Layout: grid placement, spacing |
+| Attribute or prop | Where                                 | Use it for                                 |
+| ----------------- | ------------------------------------- | ------------------------------------------ |
+| `data-invalid`    | The wrapper, while `error` is set     | Styling the whole field in its error state |
+| `className`       | The wrapper (box, label and messages) | Layout: grid placement, spacing            |
 
 Every other prop, `ref` included, goes to the native `<input>`. `type` is always `checkbox` and cannot be changed.
 
