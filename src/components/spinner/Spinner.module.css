@@ -1,0 +1,48 @@
+@layer timbre.components {
+  .root {
+    display: inline-flex;
+    color: var(--timbre-color-primary);
+  }
+
+  /* The ring takes the text colour: set `color` on the spinner or a parent to change it. */
+  .circle {
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 700ms linear infinite;
+  }
+  .root[data-size="sm"] .circle {
+    width: 16px;
+    height: 16px;
+  }
+  .root[data-size="lg"] .circle {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Visually hidden, still read by screen readers. */
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Slower, not stopped: a still ring would no longer say that something is happening. */
+  @media (prefers-reduced-motion: reduce) {
+    .circle {
+      animation-duration: 2s;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
