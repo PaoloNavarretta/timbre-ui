@@ -96,6 +96,18 @@ Tokens prefixed with `--_timbre-` are private and can change in any release.
 | `Callout`                | Next release |
 | `Card`                   | Next release |
 | `Spinner`                | Next release |
+| `Link`                   | Next release |
+| `Heading` and `Text`     | Next release |
+| `Kbd`                    | Next release |
+| `Separator`              | Next release |
+| `Progress`               | Next release |
+| `Skeleton`               | Next release |
+| `Avatar`                 | Next release |
+| `Accordion`              | Next release |
+| `Breadcrumbs`            | Next release |
+| `Table`                  | Next release |
+| `Slider`                 | Next release |
+| `SearchField`            | Next release |
 | `Dialog`                 | Planned      |
 
 ## How it is built
@@ -127,7 +139,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for the workflow and the definition of 
 ## Roadmap
 
 1. **v0.1:** Button, TextField, icons, IconButton and Checkbox, light and dark themes, Storybook online, npm package.
-2. **Next:** Dialog, built on a headless library chosen with a prototype; then Popover, Tooltip, Menu, Tabs and Select.
+2. **Next:** Dialog, built on a headless library chosen with a prototype; then Popover, Tooltip, Menu, Tabs and Combobox.
 3. **Later:** a separate package of web components built on native elements.
 
 ## License
