@@ -1,0 +1,53 @@
+@layer timbre.components {
+  .root {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--timbre-space-1);
+    box-sizing: border-box;
+    padding: var(--timbre-space-1) var(--timbre-space-2);
+    border-radius: var(--timbre-radius-pill);
+    background: var(--timbre-color-surface-muted);
+    color: var(--timbre-color-ink);
+    font-size: var(--timbre-text-caption-size);
+    font-weight: var(--timbre-text-caption-weight);
+    line-height: var(--timbre-text-caption-line-height);
+    letter-spacing: var(--timbre-text-caption-tracking);
+    white-space: nowrap;
+  }
+
+  /* Each tone pairs a soft background with its ink, chosen for 4.5:1 in both themes. */
+  .root[data-tone="primary"] {
+    background: var(--timbre-color-primary-soft);
+    color: var(--timbre-color-primary);
+  }
+  .root[data-tone="sage"] {
+    background: var(--timbre-color-sage-soft);
+    color: var(--timbre-color-sage-ink);
+  }
+  .root[data-tone="lavender"] {
+    background: var(--timbre-color-lavender-soft);
+    color: var(--timbre-color-lavender-ink);
+  }
+  .root[data-tone="butter"] {
+    background: var(--timbre-color-butter-soft);
+    color: var(--timbre-color-butter-ink);
+  }
+  .root[data-tone="sky"] {
+    background: var(--timbre-color-sky-soft);
+    color: var(--timbre-color-sky-ink);
+  }
+  .root[data-tone="danger"] {
+    background: var(--timbre-color-danger-soft);
+    color: var(--timbre-color-danger);
+  }
+
+  /* The dot takes the text colour, so it follows the tone. Decorative: the text says the status. */
+  .root[data-dot]::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
